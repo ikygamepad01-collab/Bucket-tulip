@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aden Tulip Berry Bucket</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="pin-view" class="card-box">
+    <div class="emoji-top">🌷🔒</div>
+    <h1>Bucket Tulip Pink</h1>
+    <p class="muted">Masukkan PIN untuk membuka bucket.</p>
+
+    <form id="pin-form" autocomplete="off">
+      <input id="pin-input" type="password" placeholder="Ketik PIN..." required />
+      <button type="submit">Buka</button>
+    </form>
+
+    <p id="pin-msg" class="feedback"></p>
+    <button id="hint-btn" type="button" class="link-btn">Petunjuk PIN</button>
+  </section>
+
+  <main id="bucket-view" class="card-box hidden">
+    <h1>🌷 Pink Tulip Bucket</h1>
+    <p class="muted">Tanam bibit tulip, siram hingga mekar, lalu baca pesannya.</p>
+
+    <div class="picker">
+      <button type="button" data-bloom="🌷" data-label="Tulip">+ Bibit 🌷</button>
+      <button type="button" data-bloom="🍓" data-label="Stroberi">+ Stroberi 🍓</button>
+      <button type="button" data-bloom="🎀" data-label="Pita">+ Pita 🎀</button>
+      <button type="button" id="water-btn" class="water-btn">💧 Siram</button>
+      <button type="button" id="reset-btn" class="secondary">Kosongkan</button>
+    </div>
+
+    <div class="bucket-wrap">
+      <div id="water-effect" class="water-overlay hidden" aria-hidden="true">
+        <span class="drop d1">💧</span>
+        <span class="drop d2">💦</span>
+        <span class="drop d3">💧</span>
+        <span class="drop d4">💧</span>
+        <span class="drop d5">💦</span>
+        <span class="splash">✨💧✨</span>
+      </div>
+      <div id="bucket-flowers" class="bucket-flowers"></div>
+      <div class="bucket-lip"></div>
+      <div class="bucket-can">
+        <span class="bow">🎀</span>
+        <strong>TULIP BUCKET</strong>
+      </div>
+    </div>
+
+    <!-- Pesan yang Keluar Saat Tulip Mekar -->
+    <div id="bloom-message-card" class="bloom-message-card hidden">
+      <span class="bloom-badge">🌷 Mekar &amp; Mengeluarkan Pesan</span>
+      <p id="bloom-message-text"></p>
+    </div>
+
+    <div class="message-panel">
+      <label for="note-input">Atur Pesan Rahasia Saat Mekar</label>
+      <textarea id="note-input" rows="2" maxlength="400" placeholder="Tulis pesan yang akan keluar saat tulip mekar..."></textarea>
+
+      <div class="action-row">
+        <button type="button" id="save-btn">Simpan Pesan</button>
+        <button type="button" id="copy-link-btn" class="secondary">Salin Link</button>
+      </div>
+
+      <p id="save-msg" class="feedback"></p>
+    </div>
+
+    <ul id="summary-list" class="summary-list"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
